@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fxlearners-api
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+app:
+  # Phase 1 storage: local CSV files. Swapped for MySQL in Phase 2.
+  csv:
+    directory: ./data
+  # Screenshot uploads (served publicly under /uploads).
+  uploads:
+    directory: ./data/uploads
+    public-path: /uploads
+  # Historical candle datasets (base M1 per symbol) for backtest/replay.
+  candles:
+    directory: ./data/candles
+  # JWT settings are consumed starting in M2 (Auth).
+  jwt:
+    # Base64-encoded HMAC secret. OVERRIDE via env var APP_JWT_SECRET in real environments.
+    secret: ${APP_JWT_SECRET:ZmVzdC1kZXYtc2VjcmV0LWNoYW5nZS1tZS1pbi1wcm9kdWN0aW9uLTEyMzQ1Ng==}
+    expiration-ms: 86400000   # 24h
+
+logging:
+  level:
+    com.fxlearners: DEBUG

@@ -1,0 +1,35 @@
+# ---- Node / frontend ----
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Vite env (do not commit local API URLs / secrets — see .env.example)
+fxlearners-web/.env
+.env
+.env.*
+!.env.example
+
+# ---- Java / backend ----
+target/
+*.class
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Runtime data — never commit user data, hashed credentials, uploads or generated candles
+fxlearners-api/data/
+
+# ---- IDE / editor ----
+.idea/
+.vscode/
+*.iml
+.settings/
+.project
+.classpath
+
+# ---- OS / misc ----
+.DS_Store
+Thumbs.db
+*.log
+package-lock.json.bak
